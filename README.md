@@ -25,9 +25,8 @@ Traditional computer-use agents run a slow screenshot-ReAct loop: capture the fu
 
 Real-time **1080p 60 fps** recording on a live macOS desktop (**unmodified `Qwen3.5-9B-MLX-4bit`**, identical prompt, identical zero-think setting, deterministic `--seed 20261216`) cutting cleanly between **Delta Stream** and **Classic ReAct** across 17 gliding macOS security, privacy, and update dialogs (shuffled left/right buttons, dark-pattern blue traps, `7.0 s` expiry):
 
-<video src="assets/live_demo.mp4" controls muted playsinline width="100%"></video>
+[<video src="assets/live_demo.mp4" controls muted playsinline width="100%">](https://github.com/user-attachments/assets/6d776c2a-7d19-447c-8c79-dbe419ef626d)</video>
 
-*(If your Markdown viewer does not play local `<video>` tags inline, open [assets/live_demo.mp4](assets/live_demo.mp4) directly.)*
 
 ![Live 60s Gliding macOS Dialog Benchmark: Delta Stream vs. Classic ReAct](assets/dialog_benchmark_results.png)
 
