@@ -52,8 +52,8 @@ STREAM_ASSISTANT = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 STREAM_THINK_ASSISTANT = "<|im_end|>\n<|im_start|>assistant\n<think>\n"
 # Shared system prompt used identically by BOTH Delta Stream and Classic ReAct
 # so A/B comparisons isolate ONLY the vision/context architecture (zero prompt bias).
-# Uses Qwen3.5's native `bbox_2d`-first JSON schema, which empirically cuts grounding
-# error by >55% (31.7 px -> 13.6 px, 10/10 hits) compared to custom DSL brackets.
+# Uses Qwen3.5's native `bbox_2d`-first JSON schema, which grounded more precisely than
+# custom DSL brackets in development runs.
 AGENT_SYSTEM = (
     "You are a fast macOS desktop agent. Output ONLY ONE JSON object on a single line:\n"
     '{"bbox_2d": [x1, y1, x2, y2], "action": "click"}\n'

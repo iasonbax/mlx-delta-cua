@@ -351,9 +351,9 @@ class Worker:
         # System prompt is prefilled ONCE into KV/GatedDeltaNet (`sys_mark`, 0 ms re-prefill).
         # Each step streams ONLY the fresh visual tokens (1.5x Delta crop or exact-AR Overview)
         # on top of `sys_mark`, then rewinds back to `sys_mark` in parallel with OS execution.
-        # Empirically verified on Qwen3.5-9B: eliminates Overview-to-Delta 0-1000 coordinate
-        # pollution (cutting multi-turn error from 60.1 px -> 14.1 px, median 10.4 px) while
-        # preserving full cross-step memory via `Completed:` + `Last note:` at constant O(1) VRAM.
+        # Observed on Qwen3.5-9B: keeps a stale Overview's 0-1000 coordinate space from pulling
+        # Delta clicks, while cross-step memory passes via `Completed:` + `Last note:` at constant
+        # O(1) VRAM.
         sys_msg = f"<|im_start|>system\n{agent_system_prompt(goal, think=think)}<|im_end|>\n"
         session = Session(self.model, self.processor)
         session.text(sys_msg)
